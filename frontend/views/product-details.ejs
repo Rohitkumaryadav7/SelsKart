@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <a href="/products">Products</a>
+  <span>/</span>
+  <a href="/products?category=<%= encodeURIComponent(product.category) %>"><%= product.category %></a>
+  <span>/</span>
+  <span><%= product.name %></span>
+</nav>
+
+<section class="product-detail-card">
+  <div class="product-detail-media">
+    <img src="<%= product.image || '/images/product-placeholder.svg' %>" alt="<%= product.name %>" />
+  </div>
+
+  <div class="product-detail-info">
+    <span class="badge badge-category"><%= product.category %></span>
+    <h1><%= product.name %></h1>
+    <p class="detail-price">$<%= product.price.toFixed(2) %></p>
+
+    <div class="detail-stock">
+      <% if (product.stock > 5) { %>
+        <span class="stock-label in-stock">In Stock (<%= product.stock %> available)</span>
+      <% } else if (product.stock > 0) { %>
+        <span class="stock-label low-stock">Low Stock — only <%= product.stock %> left</span>
+      <% } else { %>
+        <span class="stock-label out-stock">Currently Out of Stock</span>
+      <% } %>
+    </div>
+
+    <p class="detail-description"><%= product.description %></p>
+
+    <% if (product.stock > 0) { %>
+      <form action="/cart/add/<%= product._id %>" method="POST" class="detail-cart-form">
+        <input type="hidden" name="redirectTo" value="cart" />
+        <div class="qty-control" data-max="<%= product.stock %>">
+          <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease quantity">-</button>
+          <input type="number" name="quantity" value="1" min="1" max="<%= product.stock %>" class="qty-input" aria-label="Quantity" />
+          <button type="button" class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+        </div>
+
+        <% if (user) { %>
+          <button type="submit" class="btn btn-primary btn-lg">Add to Cart</button>
+        <% } else { %>
+          <a href="/login" class="btn btn-primary btn-lg">Login to Purchase</a>
+        <% } %>
+      </form>
+    <% } else { %>
+      <button type="button" class="btn btn-disabled btn-lg" disabled>Out of Stock</button>
+    <% } %>
+
+    <ul class="detail-perks">
+      <li>Cash on Delivery (COD) available</li>
+      <li>Free shipping on orders over $100</li>
+      <li>7-day easy replacement guarantee</li>
+    </ul>
+  </div>
+</section>
+
+<% if (relatedProducts && relatedProducts.length > 0) { %>
+  <section class="section">
+    <div class="section-header">
+      <h2>More in <%= product.category %></h2>
+      <a href="/products?category=<%= encodeURIComponent(product.category) %>" class="link-arrow">Explore all &rarr;</a>
+    </div>
+    <div class="product-grid">
+      <% relatedProducts.forEach((rel) => { %>
+        <article class="product-card">
+          <a href="/products/<%= rel._id %>" class="product-image-wrap">
+            <img src="<%= rel.image || '/images/product-placeholder.svg' %>" alt="<%= rel.name %>" loading="lazy" />
+          </a>
+          <div class="product-body">
+            <h3 class="product-title"><a href="/products/<%= rel._id %>"><%= rel.name %></a></h3>
+            <div class="product-meta">
+              <span class="product-price">$<%= rel.price.toFixed(2) %></span>
+              <a href="/products/<%= rel._id %>" class="btn btn-outline btn-sm">View</a>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

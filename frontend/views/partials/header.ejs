@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'Selskart' %> | Selskart</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('navbar') %>
+  <main class="container main-content">
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>" role="alert">
+        <span><%= flash.message %></span>
+        <button type="button" class="alert-close" aria-label="Dismiss alert">&times;</button>
+      </div>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error" role="alert">
+        <span><%= error %></span>
+        <button type="button" class="alert-close" aria-label="Dismiss alert">&times;</button>
+      </div>
+    <% } %>

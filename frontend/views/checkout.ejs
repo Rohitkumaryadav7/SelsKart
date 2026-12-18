@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <div>
+    <h1>Checkout</h1>
+    <p class="muted">Complete your shipping details to place your order</p>
+  </div>
+  <a href="/cart" class="btn btn-outline">Back to Cart</a>
+</section>
+
+<div class="checkout-layout">
+  <form action="/checkout" method="POST" class="card form-card js-validate-form" novalidate>
+    <h2>Shipping Address</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required value="<%= formData.fullName || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210" value="<%= formData.phone || '' %>" />
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="street">Street Address</label>
+        <input type="text" id="street" name="street" required placeholder="House / Flat, Street, Landmark" value="<%= formData.street || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" required value="<%= formData.city || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="state">State / Province</label>
+        <input type="text" id="state" name="state" required value="<%= formData.state || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="postalCode">Postal Code</label>
+        <input type="text" id="postalCode" name="postalCode" required value="<%= formData.postalCode || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="country">Country</label>
+        <input type="text" id="country" name="country" required value="<%= formData.country || 'India' %>" />
+      </div>
+    </div>
+
+    <div class="payment-box">
+      <h3>Payment Method</h3>
+      <label class="radio-card">
+        <input type="radio" name="paymentMethod" value="COD" checked />
+        <div>
+          <strong>Cash on Delivery (COD)</strong>
+          <p class="muted">Pay with cash or UPI when your package arrives.</p>
+        </div>
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order ($<%= total.toFixed(2) %>)</button>
+  </form>
+
+  <aside class="summary-card">
+    <h2>Order Items (<%= cartItems.length %>)</h2>
+    <ul class="checkout-items">
+      <% cartItems.forEach((item) => { %>
+        <li>
+          <div>
+            <strong><%= item.product.name %></strong>
+            <span class="muted">Qty: <%= item.quantity %> &times; $<%= item.product.price.toFixed(2) %></span>
+          </div>
+          <span>$<%= (item.product.price * item.quantity).toFixed(2) %></span>
+        </li>
+      <% }) %>
+    </ul>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span>$<%= subtotal.toFixed(2) %></span>
+    </div>
+    <div class="summary-row">
+      <span>Shipping</span>
+      <span><%= shipping === 0 ? 'Free' : '$' + shipping.toFixed(2) %></span>
+    </div>
+    <div class="summary-row summary-total">
+      <span>Total</span>
+      <span>$<%= total.toFixed(2) %></span>
+    </div>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

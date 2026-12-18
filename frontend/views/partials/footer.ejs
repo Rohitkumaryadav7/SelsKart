@@ -1,0 +1,46 @@
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="brand footer-brand">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">Selskart</span>
+        </a>
+        <p class="footer-desc">
+          Curated essentials across electronics, fashion, and home living — delivered with transparent pricing and dependable service.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products?category=Electronics">Electronics</a></li>
+          <li><a href="/products?category=Fashion">Fashion</a></li>
+          <li><a href="/products?category=Home%20%26%20Living">Home &amp; Living</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul class="footer-links">
+          <% if (user) { %>
+            <li><a href="/cart">Shopping Cart</a></li>
+            <li><a href="/orders">Order History</a></li>
+            <li><a href="/logout">Logout</a></li>
+          <% } else { %>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Create Account</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <%= new Date().getFullYear() %> Selskart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

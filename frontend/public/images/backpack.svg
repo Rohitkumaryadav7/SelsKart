@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#ECFDF5"/>
+  <rect x="135" y="95" width="130" height="125" rx="22" fill="#0F766E"/>
+  <path d="M168 95V78C168 66 178 58 200 58C222 58 232 66 232 78V95" stroke="#115E59" stroke-width="10" stroke-linecap="round"/>
+  <rect x="155" y="130" width="90" height="58" rx="10" fill="#14B8A6"/>
+  <rect x="184" y="114" width="32" height="10" rx="5" fill="#CCFBF1"/>
+  <text x="200" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#115E59">Commuter Laptop Backpack</text>
+</svg>

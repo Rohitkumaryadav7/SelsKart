@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#FFF7ED"/>
+  <path d="M135 90L170 72C185 84 215 84 230 72L265 90L292 128L265 148L250 130V226H150V130L135 148L108 128L135 90Z" fill="#EA580C"/>
+  <path d="M170 72C185 84 215 84 230 72" stroke="#9A3412" stroke-width="5" stroke-linecap="round"/>
+  <text x="200" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#9A3412">Organic Cotton Tee</text>
+</svg>

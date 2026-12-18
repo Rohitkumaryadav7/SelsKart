@@ -1,0 +1,48 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-text">Selskart</span>
+    </a>
+
+    <form action="/products" method="GET" class="nav-search" role="search">
+      <input
+        type="search"
+        name="search"
+        placeholder="Search products..."
+        aria-label="Search products"
+        value="<%= typeof filters !== 'undefined' && filters.search ? filters.search : '' %>"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navMenu">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+
+      <% if (user) { %>
+        <a href="/orders">My Orders</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin" class="nav-admin-link">Admin</a>
+        <% } %>
+        <a href="/cart" class="nav-cart-link">
+          Cart
+          <span class="cart-badge" id="navCartCount"><%= typeof cartCount !== 'undefined' ? cartCount : 0 %></span>
+        </a>
+        <div class="nav-user">
+          <span class="nav-user-name">Hi, <%= user.name.split(' ')[0] %></span>
+          <a href="/logout" class="btn btn-outline btn-sm">Logout</a>
+        </div>
+      <% } else { %>
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Register</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

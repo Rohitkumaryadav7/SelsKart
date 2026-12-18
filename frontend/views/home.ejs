@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">New Season Arrivals</span>
+    <h1>Everyday essentials, crafted for modern living.</h1>
+    <p>
+      Discover reliable tech, timeless apparel, and thoughtfully designed home goods — with free shipping on orders over $100 and Cash on Delivery.
+    </p>
+    <div class="hero-actions">
+      <a href="/products" class="btn btn-primary btn-lg">Shop All Products</a>
+      <% if (!user) { %>
+        <a href="/register" class="btn btn-outline btn-lg">Create Free Account</a>
+      <% } else { %>
+        <a href="/orders" class="btn btn-outline btn-lg">Track Orders</a>
+      <% } %>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat-card">
+      <strong>Free Shipping</strong>
+      <span>On orders $100+</span>
+    </div>
+    <div class="hero-stat-card">
+      <strong>Cash on Delivery</strong>
+      <span>Pay at your doorstep</span>
+    </div>
+    <div class="hero-stat-card">
+      <strong>Verified Stock</strong>
+      <span>Live inventory updates</span>
+    </div>
+  </div>
+</section>
+
+<% if (categories && categories.length > 0) { %>
+  <section class="section">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <a href="/products" class="link-arrow">Browse catalog &rarr;</a>
+    </div>
+    <div class="category-pills">
+      <% categories.forEach((cat) => { %>
+        <a href="/products?category=<%= encodeURIComponent(cat) %>" class="category-pill"><%= cat %></a>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <a href="/products" class="link-arrow">View all &rarr;</a>
+  </div>
+
+  <% if (featuredProducts && featuredProducts.length > 0) { %>
+    <div class="product-grid">
+      <% featuredProducts.forEach((product) => { %>
+        <article class="product-card">
+          <a href="/products/<%= product._id %>" class="product-image-wrap">
+            <img src="<%= product.image || '/images/product-placeholder.svg' %>" alt="<%= product.name %>" loading="lazy" />
+            <span class="badge badge-category"><%= product.category %></span>
+          </a>
+          <div class="product-body">
+            <h3 class="product-title">
+              <a href="/products/<%= product._id %>"><%= product.name %></a>
+            </h3>
+            <p class="product-desc"><%= product.description.length > 80 ? product.description.slice(0, 80) + '...' : product.description %></p>
+            <div class="product-meta">
+              <span class="product-price">$<%= product.price.toFixed(2) %></span>
+              <span class="stock-label <%= product.stock > 5 ? 'in-stock' : 'low-stock' %>">
+                <%= product.stock %> in stock
+              </span>
+            </div>
+            <div class="product-actions">
+              <a href="/products/<%= product._id %>" class="btn btn-outline btn-sm">Details</a>
+              <% if (user) { %>
+                <form action="/cart/add/<%= product._id %>" method="POST" class="inline-form js-add-cart-form">
+                  <input type="hidden" name="quantity" value="1" />
+                  <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                </form>
+              <% } else { %>
+                <a href="/login" class="btn btn-primary btn-sm">Add to Cart</a>
+              <% } %>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No products available yet</h3>
+      <p>Check back soon or sign in as an admin to add products to Selskart.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

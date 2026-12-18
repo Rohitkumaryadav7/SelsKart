@@ -1,0 +1,121 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <div>
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Overview of orders, catalog, and registered customers</p>
+  </div>
+  <a href="/admin/products" class="btn btn-primary">Manage Products</a>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">Total Revenue</span>
+    <strong class="stat-value">$<%= stats.totalRevenue.toFixed(2) %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Total Orders</span>
+    <strong class="stat-value"><%= stats.totalOrders %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Products</span>
+    <strong class="stat-value"><%= stats.totalProducts %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Registered Users</span>
+    <strong class="stat-value"><%= stats.totalUsers %></strong>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>All Orders</h2>
+  </div>
+
+  <% if (orders && orders.length > 0) { %>
+    <div class="card table-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach((order) => { %>
+              <tr>
+                <td><strong>#<%= order._id.toString().slice(-6).toUpperCase() %></strong></td>
+                <td>
+                  <div><%= order.user ? order.user.name : 'Deleted User' %></div>
+                  <small class="muted"><%= order.user ? order.user.email : '' %></small>
+                </td>
+                <td><%= order.items.reduce((acc, item) => acc + item.quantity, 0) %> item(s)</td>
+                <td><strong>$<%= order.totalAmount.toFixed(2) %></strong></td>
+                <td><%= new Date(order.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+                <td>
+                  <span class="status-pill status-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+                </td>
+                <td>
+                  <form action="/admin/orders/<%= order._id %>/status" method="POST" class="inline-status-form">
+                    <select name="status" aria-label="Order status">
+                      <% orderStatuses.forEach((st) => { %>
+                        <option value="<%= st %>" <%= order.status === st ? 'selected' : '' %>><%= st %></option>
+                      <% }) %>
+                    </select>
+                    <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No orders placed yet</h3>
+      <p>Customer orders will appear here once placed.</p>
+    </div>
+  <% } %>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Registered Users</h2>
+  </div>
+
+  <% if (users && users.length > 0) { %>
+    <div class="card table-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach((u) => { %>
+              <tr>
+                <td><strong><%= u.name %></strong></td>
+                <td><%= u.email %></td>
+                <td><span class="badge <%= u.role === 'admin' ? 'badge-admin' : 'badge-category' %>"><%= u.role %></span></td>
+                <td><%= new Date(u.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

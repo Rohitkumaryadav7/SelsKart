@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#FEFCE8"/>
+  <rect x="132" y="206" width="136" height="16" rx="8" fill="#334155"/>
+  <path d="M195 206L168 128L216 90" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204 80L256 106L236 134L192 108L204 80Z" fill="#EAB308"/>
+  <circle cx="222" cy="118" r="10" fill="#FEF08A"/>
+  <text x="200" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#854D0E">Minimalist LED Desk Lamp</text>
+</svg>

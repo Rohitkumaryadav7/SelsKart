@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#FEF2F2"/>
+  <path d="M105 182C110 150 135 135 162 140L198 118C212 135 232 145 256 148C280 151 295 166 295 184V198H105V182Z" fill="#DC2626"/>
+  <rect x="102" y="196" width="196" height="20" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M176 135L204 156" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 126L218 147" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#991B1B">Everyday Running Sneakers</text>
+</svg>

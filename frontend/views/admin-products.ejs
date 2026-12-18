@@ -1,0 +1,169 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <div>
+    <h1>Manage Products</h1>
+    <p class="muted"><%= products.length %> product<%= products.length === 1 ? '' : 's' %> in catalog</p>
+  </div>
+  <a href="/admin" class="btn btn-outline">&larr; Back to Dashboard</a>
+</section>
+
+<div class="admin-products-layout">
+  <section class="card form-card">
+    <h2><%= editProduct ? 'Edit Product' : 'Add New Product' %></h2>
+    <form
+      action="<%= editProduct ? '/admin/products/' + editProduct._id + '/edit' : '/admin/products' %>"
+      method="POST"
+      class="js-validate-form"
+      novalidate
+    >
+      <div class="form-group">
+        <label for="name">Product Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          value="<%= editProduct ? editProduct.name : '' %>"
+          placeholder="e.g. Wireless ANC Headphones"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input
+          type="text"
+          id="category"
+          name="category"
+          required
+          list="categorySuggestions"
+          value="<%= editProduct ? editProduct.category : '' %>"
+          placeholder="e.g. Electronics"
+        />
+        <datalist id="categorySuggestions">
+          <option value="Electronics"></option>
+          <option value="Fashion"></option>
+          <option value="Home & Living"></option>
+          <option value="Accessories"></option>
+        </datalist>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="price">Price ($)</label>
+          <input
+            type="number"
+            id="price"
+            name="price"
+            step="0.01"
+            min="0"
+            required
+            value="<%= editProduct ? editProduct.price : '' %>"
+            placeholder="49.99"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="stock">Stock</label>
+          <input
+            type="number"
+            id="stock"
+            name="stock"
+            min="0"
+            required
+            value="<%= editProduct ? editProduct.stock : '10' %>"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Image Path or URL</label>
+        <input
+          type="text"
+          id="image"
+          name="image"
+          value="<%= editProduct ? editProduct.image : '/images/product-placeholder.svg' %>"
+          placeholder="/images/headphones.svg or https://..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          required
+          placeholder="Describe product features, materials, and sizing..."
+        ><%= editProduct ? editProduct.description : '' %></textarea>
+      </div>
+
+      <div class="form-actions-row">
+        <button type="submit" class="btn btn-primary btn-block">
+          <%= editProduct ? 'Update Product' : 'Add Product' %>
+        </button>
+        <% if (editProduct) { %>
+          <a href="/admin/products" class="btn btn-outline btn-block">Cancel Edit</a>
+        <% } %>
+      </div>
+    </form>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-card-header">
+      <h2>Product Inventory</h2>
+    </div>
+
+    <% if (products.length > 0) { %>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach((p) => { %>
+              <tr>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="<%= p.image || '/images/product-placeholder.svg' %>" alt="<%= p.name %>" class="table-thumb" />
+                    <div>
+                      <a href="/products/<%= p._id %>"><strong><%= p.name %></strong></a>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-category"><%= p.category %></span></td>
+                <td>$<%= p.price.toFixed(2) %></td>
+                <td>
+                  <span class="stock-label <%= p.stock > 5 ? 'in-stock' : (p.stock > 0 ? 'low-stock' : 'out-stock') %>">
+                    <%= p.stock %>
+                  </span>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <a href="/admin/products?edit=<%= p._id %>" class="btn btn-outline btn-sm">Edit</a>
+                    <form action="/admin/products/<%= p._id %>/delete" method="POST" class="js-confirm-delete">
+                      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h3>No products yet</h3>
+        <p>Use the form to add your first product.</p>
+      </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

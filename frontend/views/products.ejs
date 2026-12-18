@@ -1,0 +1,100 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+  <div>
+    <h1>All Products</h1>
+    <p class="muted"><%= products.length %> item<%= products.length === 1 ? '' : 's' %> found</p>
+  </div>
+</section>
+
+<section class="filter-bar">
+  <form action="/products" method="GET" class="filter-form">
+    <div class="form-group">
+      <label for="search">Search</label>
+      <input
+        type="search"
+        id="search"
+        name="search"
+        placeholder="Search by name, category..."
+        value="<%= filters.search %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="all">All Categories</option>
+        <% categories.forEach((cat) => { %>
+          <option value="<%= cat %>" <%= filters.category === cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="sort">Sort By</label>
+      <select id="sort" name="sort">
+        <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+        <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+        <option value="name_asc" <%= filters.sort === 'name_asc' ? 'selected' : '' %>>Name: A to Z</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <a href="/products" class="btn btn-outline">Reset</a>
+    </div>
+  </form>
+</section>
+
+<% if (products.length > 0) { %>
+  <div class="product-grid">
+    <% products.forEach((product) => { %>
+      <article class="product-card">
+        <a href="/products/<%= product._id %>" class="product-image-wrap">
+          <img src="<%= product.image || '/images/product-placeholder.svg' %>" alt="<%= product.name %>" loading="lazy" />
+          <span class="badge badge-category"><%= product.category %></span>
+        </a>
+        <div class="product-body">
+          <h3 class="product-title">
+            <a href="/products/<%= product._id %>"><%= product.name %></a>
+          </h3>
+          <p class="product-desc"><%= product.description.length > 85 ? product.description.slice(0, 85) + '...' : product.description %></p>
+          <div class="product-meta">
+            <span class="product-price">$<%= product.price.toFixed(2) %></span>
+            <% if (product.stock > 5) { %>
+              <span class="stock-label in-stock">In Stock (<%= product.stock %>)</span>
+            <% } else if (product.stock > 0) { %>
+              <span class="stock-label low-stock">Only <%= product.stock %> left</span>
+            <% } else { %>
+              <span class="stock-label out-stock">Out of Stock</span>
+            <% } %>
+          </div>
+          <div class="product-actions">
+            <a href="/products/<%= product._id %>" class="btn btn-outline btn-sm">View</a>
+            <% if (product.stock > 0) { %>
+              <% if (user) { %>
+                <form action="/cart/add/<%= product._id %>" method="POST" class="inline-form js-add-cart-form">
+                  <input type="hidden" name="quantity" value="1" />
+                  <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                </form>
+              <% } else { %>
+                <a href="/login" class="btn btn-primary btn-sm">Add to Cart</a>
+              <% } %>
+            <% } else { %>
+              <button type="button" class="btn btn-disabled btn-sm" disabled>Sold Out</button>
+            <% } %>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="empty-state">
+    <h3>No matching products</h3>
+    <p>Try clearing your search term or switching to another category.</p>
+    <a href="/products" class="btn btn-primary">Show All Products</a>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
